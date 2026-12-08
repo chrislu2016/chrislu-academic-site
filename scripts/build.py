@@ -218,13 +218,18 @@ def pub_card(data: dict, pub: dict, lang: str, depth: int, compact: bool = False
     tag_html = chips(pub.get("tags", []))
     actions = []
     if pub.get("url"):
-        actions.append(link(local_url(pub["url"], depth), t(data, lang, "pdf"), "text-link"))
+        actions.append(link(local_url(pub["url"], depth), item_text(pub, "url_label", lang) or t(data, lang, "pdf"), "text-link"))
     if pub.get("doi"):
         actions.append(link(pub["doi"], "DOI", "text-link"))
     if pub.get("slides"):
         actions.append(link(local_url(pub["slides"], depth), t(data, lang, "slides"), "text-link"))
     action_html = f'<div class="card-actions">{"".join(actions)}</div>' if actions else ""
-    meta_html = f'{h(item_text(pub, "authors", lang))} · <em>{h(item_text(pub, "venue", lang))}</em> {h(pub.get("status", ""))}'
+    meta_html = f'{h(item_text(pub, "authors", lang))} · <em>{h(item_text(pub, "venue", lang))}</em> {h(item_text(pub, "status", lang))}'
+    note = item_text(pub, "note", lang)
+    note_html = f'\n        <p class="pub-cn">{h(note)}</p>' if note else ""
+    image_html = ""
+    if pub.get("image"):
+        image_html = f'\n        <img src="{h(local_url(pub["image"], depth))}" alt="" width="90" height="76" loading="lazy">'
     if pub.get("type") == "Book chapter" and pub.get("editors"):
         editors = h(item_text(pub, "editors", lang))
         container = f'<em>{h(item_text(pub, "venue", lang))}</em>'
@@ -237,7 +242,7 @@ def pub_card(data: dict, pub: dict, lang: str, depth: int, compact: bool = False
       <div>
         <h3>{h(title)}</h3>
         {cn_html}
-        <p class="pub-meta">{meta_html}</p>
+        <p class="pub-meta">{meta_html}</p>{note_html}{image_html}
         <div class="chip-row">{tag_html}</div>
         {action_html}
       </div>
@@ -383,6 +388,15 @@ def render_home(data: dict, lang: str) -> str:
         for item in data["themes"]
     )
     pubs = "".join(pub_card(data, pub, lang, depth, compact=True) for pub in (publication_map[pub_id] for pub_id in home["publication_ids"]))
+    policy_briefs = "".join(
+        pub_card(data, pub, lang, depth, compact=True)
+        for pub in data["publications"] if pub["type"] == "Policy brief"
+    )
+    policy_section = section(
+        "咨政与社会服务" if lang == "zh" else "Policy Advisory and Public Service",
+        "代表性成果" if lang == "zh" else "Selected work",
+        f'<div class="pub-list">{policy_briefs}</div>',
+    ) if policy_briefs else ""
     media = "".join(media_card(data, item, lang, depth) for item in data["media"][:2])
     language_label = "工作语言" if lang == "zh" else "Working languages"
     language_items = profile.get(f"working_languages_{lang}", profile["working_languages"])
@@ -430,6 +444,7 @@ def render_home(data: dict, lang: str) -> str:
     {section(ui["education"], ui["education_eyebrow"], f'<div class="timeline home-education">{timeline(data, data["education"], lang)}</div>')}
     {section("论文发表" if lang == "zh" else "Publications", "代表成果" if lang == "zh" else "Selected work", f'<div class="pub-list">{pubs}</div><p class="section-link"><a href="publications/">{h(ui["view_publications"])}</a></p>')}
     {section("会议发表" if lang == "zh" else "Conference presentations", "四大会议 · 第一作者" if lang == "zh" else "ICA · AEJMC · IAMCR · NCA · First author", f'<div class="conference-list">{conference_rows(conference_data, lang, depth)}</div><p class="section-link">{conference_link}</p>')}
+    {policy_section}
     {section("研究产品" if lang == "zh" else "Research products", "交互看板" if lang == "zh" else "Interactive dashboards", f'<div class="product-previews">{product_previews}</div><p class="section-link">{product_link}</p>')}
     {section(ui["honors"], ui["honors_eyebrow"], list_items(localized_list(data, "honors", lang)), "prose-section")}
     {media_section}
