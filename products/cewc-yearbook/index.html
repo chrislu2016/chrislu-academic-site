@@ -296,7 +296,7 @@ footer a{text-decoration:none}footer .mail{user-select:all}
 <section class="view about" id="v-about" hidden>
   <h2>说明</h2>
   <h3>材料</h3>
-  <p>收录1994—2026年中央经济工作会议通稿33份，年份指会议召开年份。2026年据提供文本收录，公开出处待核；历年已核通稿据新华社发布稿整理。另收1994—2026年政府工作报告33份（据《人民日报》《国务院公报》及中国政府网刊载文本整理），只作对照：用来看新提法有没有写进次年的报告，以及在检索和信息观念中作参照，本站不对政府工作报告单独解读。</p>
+  <p>收录1994—2026年中央经济工作会议通稿33份，年份指会议召开年份。2026年据中央经济工作会议通稿收录。历年通稿主要据新华社发布稿整理。另收1994—2026年政府工作报告33份（据《人民日报》《国务院公报》及中国政府网刊载文本整理），只作对照：用来看新提法有没有写进次年的报告，以及在检索和信息观念中作参照，本站不对政府工作报告单独解读。</p>
   <h3>新提法</h3>
   <p>先由程序找出每年通稿中此前从未出现过的词组，再由作者挑出具有政策含义的提法，按判断、定调、方法、战略、抓手五类标注。“首次”指1994年以来的会议通稿中第一次出现；政府工作报告中的出现情况单独列示，以看出提法是由会议首提、次年写入报告，还是报告先提、会议沿用。</p>
   <h3>重点任务与政策定调</h3>
@@ -574,7 +574,7 @@ function bind(){
   window.addEventListener("hashchange",route);
   window.addEventListener("resize",()=>{if(!$("#v-trends").hidden)renderStance()});
 }
-const DV="20261210";
+const DV="20261210b";
 async function init(){
   try{S.D=await (await fetch("data/site.json?v="+DV)).json()}catch(e){$("#brief").innerHTML=`<div class="empty">数据没有载入成功，请刷新页面。</div>`;return}
   const D=S.D;
