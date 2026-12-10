@@ -161,7 +161,7 @@ button.cell:hover{box-shadow:inset 0 0 0 1px var(--ink)}
 .lifecap{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:3px}
 
 /* trends */
-.ribbon{display:grid;grid-template-columns:repeat(32,minmax(26px,1fr));gap:3px;min-width:860px}
+.ribbon{display:grid;grid-template-columns:repeat(33,minmax(26px,1fr));gap:3px;min-width:860px}
 .ribbon .b{height:56px;border-radius:3px;writing-mode:vertical-rl;font-size:12px;display:flex;align-items:center;justify-content:center;color:#fff;letter-spacing:.08em;cursor:pointer;border:0;font-family:var(--body)}
 .ribbon .yl{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:center}
 #stanceSvg{display:block;min-width:860px;width:100%;height:150px}
@@ -211,7 +211,7 @@ footer a{text-decoration:none}footer .mail{user-select:all}
 <body>
 
 <header class="top"><div class="wrap">
-  <div class="eyebrow">中央经济工作会议文本库 · 1994—2025</div>
+  <div class="eyebrow">中央经济工作会议文本库 · 1994—2026</div>
   <h1>经济工作年鉴</h1>
   <p class="lede">本站以1994年以来历次中央经济工作会议的新闻通稿为材料，逐年整理会议提出的新提法、重点任务的部署次序、财政与货币政策的定调，以及会议有关预期、信心与舆论的表述。每年会议召开后更新。</p>
   <div class="facts" id="facts"></div>
@@ -249,7 +249,7 @@ footer a{text-decoration:none}footer .mail{user-select:all}
   <div class="box scrollend"><div id="ribbon"></div></div>
   <h3 class="sec">各领域每年排第几</h3>
   <p class="sub">数字为该领域在当年任务清单中的位次，越靠前颜色越深；空格表示当年未单列。领域按任务标题关键词自动归类，点格子可看当年完整清单。</p>
-  <div class="box scrollend"><div class="grid" id="rankGrid" style="grid-template-columns:100px repeat(32,minmax(20px,1fr));min-width:860px"></div><div class="legend" id="rankLegend"></div></div>
+  <div class="box scrollend"><div class="grid" id="rankGrid" style="grid-template-columns:100px repeat(33,minmax(20px,1fr));min-width:860px"></div><div class="legend" id="rankLegend"></div></div>
   <div id="rankPanel" style="margin-top:16px"></div>
 </section>
 
@@ -296,7 +296,7 @@ footer a{text-decoration:none}footer .mail{user-select:all}
 <section class="view about" id="v-about" hidden>
   <h2>说明</h2>
   <h3>材料</h3>
-  <p>1994—2025年中央经济工作会议新闻通稿32份，据新华社发布稿整理，年份指会议召开年份。另收1994—2026年政府工作报告33份（据《人民日报》《国务院公报》及中国政府网刊载文本整理），只作对照：用来看新提法有没有写进次年的报告，以及在检索和信息观念中作参照，本站不对政府工作报告单独解读。</p>
+  <p>收录1994—2026年中央经济工作会议通稿33份，年份指会议召开年份。2026年据提供文本收录，公开出处待核；历年已核通稿据新华社发布稿整理。另收1994—2026年政府工作报告33份（据《人民日报》《国务院公报》及中国政府网刊载文本整理），只作对照：用来看新提法有没有写进次年的报告，以及在检索和信息观念中作参照，本站不对政府工作报告单独解读。</p>
   <h3>新提法</h3>
   <p>先由程序找出每年通稿中此前从未出现过的词组，再由作者挑出具有政策含义的提法，按判断、定调、方法、战略、抓手五类标注。“首次”指1994年以来的会议通稿中第一次出现；政府工作报告中的出现情况单独列示，以看出提法是由会议首提、次年写入报告，还是报告先提、会议沿用。</p>
   <h3>重点任务与政策定调</h3>
@@ -322,7 +322,8 @@ footer a{text-decoration:none}footer .mail{user-select:all}
 const NODES=["预期","信心","社会心理","舆论民意","国家传播"];
 const LEX={"预期":"预期","信心":"信心、人心、底气、士气","社会心理":"社会心理、心理、情绪、获得感、幸福感、安全感、期盼、期待","舆论民意":"舆论、舆情、民意、社情、呼声、关切、诉求","国家传播":"宣传、解读、新闻发布、沟通、透明、讲好、发声、唱响、信息公开、政务公开等"};
 const YEARS=[];for(let y=1994;y<=2026;y++)YEARS.push(y);
-const CYEARS=YEARS.filter(y=>y<=2025);
+const CYEARS=YEARS;
+const LAST_C_YEAR=CYEARS.at(-1);
 const SRC={C:"会议通稿",G:"政府工作报告"};
 const RAMP=["--h0","--h1","--h2","--h3","--h4","--h5"];
 const CATS=["宏观调控","扩大内需","产业与结构","科技创新","改革","三农","区域与城镇化","对外开放","民生与就业","风险防范","生态与双碳","房地产","其他"];
@@ -330,13 +331,13 @@ const CATCOL={"宏观调控":"--c1","扩大内需":"--c2","三农":"--c3","科�
 const SHORT={"宏观调控":"宏观","扩大内需":"内需","三农":"三农","科技创新":"科技","改革":"改革","产业与结构":"产业"};
 const TCOL={"判断":"--c5","定调":"--c1","方法":"--c4","战略":"--c6","抓手":"--c2"};
 const TDESC={"判断":"对形势和矛盾的新判断","定调":"政策基调与取向","方法":"方法论与经验总结","战略":"战略与发展主线","抓手":"具体任务、工具与行动"};
-const STCOL={"适度从紧":"--c2","从紧":"--c2","稳健":"--h2","适当":"--h1","未定性":"--h0","积极":"--h3","更加积极":"--h5","适度宽松":"--h5"};
-const ABBR={"适度从紧":"紧","从紧":"紧","稳健":"稳","适当":"适","积极":"积","更加积极":"积+","适度宽松":"宽","未定性":"·"};
-const ERAS=[[1994,1995,"“八五”后期"],[1996,2000,"“九五”时期"],[2001,2005,"“十五”时期"],[2006,2010,"“十一五”时期"],[2011,2015,"“十二五”时期"],[2016,2020,"“十三五”时期"],[2021,2025,"“十四五”时期"]];
+const STCOL={"适度从紧":"--c2","从紧":"--c2","稳健":"--h2","适当":"--h1","未定性":"--h0","积极":"--h3","更加积极":"--h5","更加积极有效":"--h5","适度宽松":"--h5"};
+const ABBR={"适度从紧":"紧","从紧":"紧","稳健":"稳","适当":"适","积极":"积","更加积极":"积+","更加积极有效":"积+","适度宽松":"宽","未定性":"·"};
+const ERAS=[[1994,1995,"“八五”后期"],[1996,2000,"“九五”时期"],[2001,2005,"“十五”时期"],[2006,2010,"“十一五”时期"],[2011,2015,"“十二五”时期"],[2016,2020,"“十三五”时期"],[2021,2025,"“十四五”时期"],[2026,2026,"“十五五”时期"]];
 const PRESETS=["稳中求进","以进促稳","提质增效","扩大内需","投资于人","新质生产力","内卷","一致性","预期","信心","舆论","透明度"];
 
 /* ===== 状态与工具 ===== */
-const S={D:null,corpus:null,briefY:2025,termSel:null,termFate:"全部",rankSel:null,calSrc:"C",senseB:false,calSel:null,histLine:"全部",qC:true,qG:false};
+const S={D:null,corpus:null,briefY:LAST_C_YEAR,termSel:null,termFate:"全部",rankSel:null,calSrc:"C",senseB:false,calSel:null,histLine:"全部",qC:true,qG:false};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hl=(t,ws,cls="")=>{let h=esc(t);[...ws].sort((a,b)=>b.length-a.length).forEach(w=>{if(w)h=h.split(esc(w)).join(`<mark class="${cls}">${esc(w)}</mark>`)});return h};
@@ -364,19 +365,19 @@ function renderBrief(){
   $("#ystrip").innerHTML=CYEARS.map(v=>`<button aria-pressed="${v===y}" data-y="${v}">${v}</button>`).join("");
   $("#ystrip").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.briefY=+b.dataset.y;try{history.replaceState(null,"","#y"+S.briefY)}catch(e){}renderBrief()});
   $("#ystrip").querySelector('[aria-pressed="true"]')?.scrollIntoView({block:"nearest",inline:"center"});
-  const mv=t=>{if(!P.length)return "";const p=P.find(x=>x.cat===t.cat);if(!p)return `<span class="mv nw">本年新列领域</span>`;const d=p.r-t.r;return d>0?`<span class="mv up">较上年前移${d}位（上年第${p.r}项）</span>`:d<0?`<span class="mv">较上年后移${-d}位（上年第${p.r}项）</span>`:`<span class="mv">与上年位次相同（第${p.r}项）</span>`};
+  const mv=t=>{if(meet?.taskLabel||!P.length)return "";const p=P.find(x=>x.cat===t.cat);if(!p)return `<span class="mv nw">本年新列领域</span>`;const d=p.r-t.r;return d>0?`<span class="mv up">较上年前移${d}位（上年第${p.r}项）</span>`:d<0?`<span class="mv">较上年后移${-d}位（上年第${p.r}项）</span>`:`<span class="mv">与上年位次相同（第${p.r}项）</span>`};
   const top=t=>{if(t.r!==1)return "";const pv=CYEARS.filter(v=>v<y&&tasksOf(v)[0]?.cat===t.cat);return pv.length?`<span class="chip">上次居首：${pv.at(-1)}年</span>`:`<span class="chip first">该领域首次居首</span>`};
-  const dropped=P.filter(p=>!T.find(t=>t.cat===p.cat));
+  const dropped=meet?.taskLabel?[]:P.filter(p=>!T.find(t=>t.cat===p.cat));
   const NT=D.terms.filter(t=>t.y===y),RT=D.terms.filter(t=>t.gaps.some(([g])=>g===y));
   const QO=(D.quotes[y]||[]).filter(q=>q.prev);
   const rl=D.rules[y],rp=D.rules[y-1];
   const keyM=D.milestones.filter(m=>m.y===y&&m.s==="C");
   $("#brief").innerHTML=`
-  <div class="bigyear"><span class="y">${y}</span><button class="copylink" id="copyY" title="复制本年速览的链接">复制本年链接</button><span class="t">中央经济工作会议${meet?` · ${esc(meet.meet)} · 通稿 ${esc(meet.pub)}`:""} · 部署${y+1}年工作${D.themes[y]?` · 主题（作者概括）：${esc(D.themes[y])}`:""}</span></div>
+  <div class="bigyear"><span class="y">${y}</span><button class="copylink" id="copyY" title="复制本年速览的链接">复制本年链接</button><span class="t">中央经济工作会议${meet?` · ${esc(meet.meet)}${meet.pub?` · 通稿 ${esc(meet.pub)}`:""}`:""} · 部署${y+1}年工作${D.themes[y]?` · 主题（作者概括）：${esc(D.themes[y])}`:""}${meet?.source?` · ${esc(meet.source)}`:""}</span></div>
   <div class="bgrid">
    <div class="card s5"><h3>政策定调</h3><div class="tone">${toneRow("财政","f",y)}${toneRow("货币","m",y)}</div><div class="note" style="font-size:12.5px">${esc(stOf(y).fs)}</div></div>
    <div class="card s7"><h3>形势判断</h3><div class="vs"><div class="now"><div class="lbl">${y}</div><p>${esc(D.diag[y]||"本年通稿未单列问题判断。")}</p></div><div><div class="lbl">${y-1}</div><p class="muted">${esc(D.diag[y-1]||"—")}</p></div></div></div>
-   <div class="card s7"><h3>重点任务部署及其变化</h3><ol class="tasks">${T.map(t=>`<li><span class="r">${t.r}</span><span>${esc(t.h)}<br>${mv(t)} ${top(t)}</span><span class="chip">${t.cat}</span></li>`).join("")}</ol>
+   <div class="card s7"><h3>${esc(meet?.taskLabel||"重点任务部署及其变化")}</h3><ol class="tasks">${T.map(t=>`<li><span class="r">${t.r}</span><span>${esc(t.h)}<br>${mv(t)} ${top(t)}</span><span class="chip">${t.cat}</span></li>`).join("")}</ol>
      ${dropped.length?`<div class="note">上年单列、本年未单列的领域：${dropped.map(p=>`<b>${p.cat}</b>（上年第${p.r}项）`).join("、")}</div>`:""}</div>
    <div class="card s5"><h3>新提法</h3>
      ${NT.length?`<p style="margin:0 0 6px;font-size:13px">在1994年以来的通稿中第一次出现：</p><div class="pills">${NT.map(t=>`<span class="first" title="${esc(t.ctx)}">${esc(t.k)}<small>${t.t}</small></span>`).join("")}</div>`:`<p class="sub" style="margin:0">精选清单暂未收录本年首次出现的提法。</p>`}
@@ -386,7 +387,7 @@ function renderBrief(){
      <h3 style="margin:18px 0 8px">经验总结${rl.anchor?`：${esc(rl.anchor)}`:""}</h3>
      ${rl.items.length?`<ol class="rules">${rl.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>${rp?.items.length?`<p class="sub" style="margin-top:8px">${y-1}年为：${rp.items.map(esc).join("；")}</p>`:""}`:`<p class="sub" style="margin:0">本年通稿未单列“规律性认识”一类的经验总结。</p>`}</div>
    ${D.opinions?.[y]?`<div class="card s12"><h3>会后舆情与评价</h3><div class="opsum" style="margin:0">${D.opinions[y].summary.map(x=>`<div><b style="font-size:12.5px;color:var(--muted);font-weight:500">${x.k}</b><p style="margin:2px 0 0;font-size:13.5px">${esc(x.t)}</p></div>`).join("")}</div><p style="margin:10px 0 0;font-size:13px"><a href="#views" data-opy="${y}">按议题查看${D.opinions[y].sources.length}篇国内外解读 →</a></p></div>`:""}
-   <div class="card s12"><h3>本年信息观念表述</h3><div class="pills" style="margin-bottom:8px">${NODES.map(n=>`<span>${n}<small>${D.usages.filter(u=>u.s==="C"&&u.y===y&&u.n===n).length}句</small></span>`).join("")}</div>
+   <div class="card s12"><h3>本年信息观念表述</h3>${meet?.usagePending?`<p class="sub">本年信息观念语句待编码。</p>`:`<div class="pills" style="margin-bottom:8px">${NODES.map(n=>`<span>${n}<small>${D.usages.filter(u=>u.s==="C"&&u.y===y&&u.n===n).length}句</small></span>`).join("")}</div>`}
      ${keyM.map(m=>`<p style="margin:6px 0 2px;font-family:var(--display)">“${esc(m.q)}”</p><p class="sub" style="margin:0 0 6px">${esc(m.g)}</p>`).join("")}
      <p style="margin:6px 0 0;font-size:13px"><a href="#texts" data-goyear="${y}">阅读本年通稿全文 →</a></p></div>
   </div>`;
@@ -412,21 +413,21 @@ function renderTerms(){
       return `<button class="tb${f==="沿用至今"?" live":""}${f==="仅出现一年"||f==="已不再用"?" fade":""}${S.termSel===t.k?" sel":""}" data-k="${esc(t.k)}" title="${f}">${esc(t.k)}${n?`<sup>${n}</sup>`:""}</button>`}).join("")}</div></td>`).join("")+`</tr>`}
   $("#tMatrix").innerHTML=h+"</tbody>";
   $("#tMatrix").querySelectorAll(".tb").forEach(b=>b.onclick=()=>{S.termSel=b.dataset.k;renderTerms();$("#tDetail").scrollIntoView({block:"nearest",behavior:"smooth"})});
-  const t=D.terms.find(x=>x.k===S.termSel)||D.terms.filter(x=>x.y===2025)[0];
+  const t=D.terms.find(x=>x.k===S.termSel)||D.terms.filter(x=>x.y===LAST_C_YEAR)[0];
   $("#tDetail").innerHTML=t?`<div class="card tdet"><div class="h">${esc(t.k)}${tag(t)}<span class="chip">${fate(t)}</span></div><div>${lifeStrip(t)}</div>
     <p><span class="chip src">${t.y} 会议通稿</span>　${hl(t.ctx,[t.k],"o")}</p><div class="row">${fateNotes(t).map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></div>`:"";
 }
 
 /* ===== 视图：长期趋势 ===== */
 function renderStance(){
-  const svg=$("#stanceSvg"),W=Math.max(860,svg.clientWidth||860),H=150,L=70,R=10,x=y=>L+(y-1994)*(W-L-R)/32;
+  const svg=$("#stanceSvg"),W=Math.max(860,svg.clientWidth||860),H=150,L=70,R=10,x=y=>L+(y-1994)*(W-L-R)/CYEARS.length;
   let g=`<text x="${x(1994)}" y="12" font-size="11" fill="var(--muted)">年份为会议召开年份，定调针对下一年</text>`;
   [["财政政策","f",24],["货币政策","m",84]].forEach(([lab,k,top])=>{
     g+=`<text x="0" y="${top+22}" font-size="13" fill="var(--ink)">${lab}</text>`;
-    let a=1994;for(let y=1995;y<=2026;y++){const va=stOf(a)[k];if(y===2026||stOf(y)[k]!==va){const x0=x(a),x1=x(y)-2,c=STCOL[va]||"--h0";
+    let a=1994;for(let y=1995;y<=LAST_C_YEAR+1;y++){const va=stOf(a)[k];if(y===LAST_C_YEAR+1||stOf(y)[k]!==va){const x0=x(a),x1=x(y)-2,c=STCOL[va]||"--h0";
       g+=`<rect x="${x0}" y="${top}" width="${x1-x0}" height="36" rx="3" fill="var(${c})"><title>${a}—${y-1}：${va}</title></rect>`;
       if(x1-x0>34)g+=`<text x="${x0+6}" y="${top+23}" font-size="12.5" fill="${["--h5","--c2","--h3"].includes(c)?"var(--surface)":"var(--ink)"}">${va}</text>`;a=y}}});
-  for(let y=1994;y<=2025;y+=4)g+=`<text x="${x(y)}" y="142" font-size="11" fill="var(--muted)" font-family="ui-monospace,Menlo,Consolas,monospace">${y}</text>`;
+  for(let y=1994;y<=LAST_C_YEAR;y+=4)g+=`<text x="${x(y)}" y="142" font-size="11" fill="var(--muted)" font-family="ui-monospace,Menlo,Consolas,monospace">${y}</text>`;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=g;
 }
 function renderRibbon(){
@@ -451,7 +452,7 @@ function renderRank(){
 
 /* ===== 视图：信息观念 ===== */
 const useU=u=>!(S.senseB&&u.n==="预期"&&u.sense?.startsWith("A"));
-const hasText=(s,y)=>s==="G"||y<=2025;
+const usagePending=(s,y)=>s==="C"&&S.D.meet[y]?.usagePending;
 let FIRST={};
 function usageItem(u){
   const chips=[`<span class="chip">${u.n}</span>`];
@@ -465,11 +466,11 @@ function renderCal(){
   const bk=v=>!v?0:v<=1?1:v<=2?2:v<=4?3:v<=7?4:5;
   let h=`<div></div>${yearHead(YEARS)}`;
   NODES.forEach(n=>{h+=`<div class="lab">${n}</div>`;YEARS.forEach(y=>{
-    if(!hasText(S.calSrc,y)){h+=`<div class="cell na" title="${y}年无该类文本"></div>`;return}
+    if(usagePending(S.calSrc,y)){h+=`<div class="cell na" title="${y}年信息观念语句待编码"></div>`;return}
     const v=m[n][y]||0,sel=S.calSel?.n===n&&S.calSel?.y===y?" sel":"";
     h+=v?`<button class="cell${sel}" data-n="${n}" data-y="${y}" style="background:var(${RAMP[bk(v)]});color:${bk(v)>=3?"var(--surface)":"var(--ink)"}" title="${y}年 ${n}：${v}句">${v}</button>`:`<div class="cell"></div>`})});
   $("#cal").innerHTML=h;
-  $("#calLegend").innerHTML="句数 "+[["1",1],["2",2],["3–4",3],["5–7",4],["8+",5]].map(([l,b])=>`<span><i style="background:var(${RAMP[b]})"></i>${l}</span>`).join("")+"<span>斜线：该年无此类文本</span>";
+  $("#calLegend").innerHTML="句数 "+[["1",1],["2",2],["3–4",3],["5–7",4],["8+",5]].map(([l,b])=>`<span><i style="background:var(${RAMP[b]})"></i>${l}</span>`).join("")+"<span>斜线：信息观念语句待编码</span>";
   $("#cal").querySelectorAll("button.cell").forEach(b=>b.onclick=()=>{S.calSel={n:b.dataset.n,y:+b.dataset.y};renderCal()});
   const c=S.calSel;
   $("#calPanel").innerHTML=c?`<h3 class="sec" style="margin-top:0">${c.y}年${SRC[S.calSrc]} · ${c.n}</h3><div class="list">${S.D.usages.filter(u=>u.s===S.calSrc&&u.n===c.n&&u.y===c.y&&useU(u)).map(usageItem).join("")}</div>`:`<div class="empty">点击上方格子查看原文语句。</div>`;
@@ -484,7 +485,7 @@ function renderHist(){
 /* ===== 视图：原文 ===== */
 function markPara(t,keys){
   const R=[];for(const k of keys){if(!k.s)continue;let i=t.indexOf(k.s);while(i>=0){R.push([i,i+k.s.length,k]);i=t.indexOf(k.s,i+k.s.length)}}
-  const re=/(更加积极|积极|稳健|适度从紧|适度宽松|从紧|适当)的(财政政策|货币政策|财政货币政策)/g;let m;while((m=re.exec(t)))R.push([m.index,m.index+m[0].length,{c:"st",p:1}]);
+  const re=/(更加积极有效|更加积极|积极|稳健|适度从紧|适度宽松|从紧|适当)的(财政政策|货币政策|财政货币政策)/g;let m;while((m=re.exec(t)))R.push([m.index,m.index+m[0].length,{c:"st",p:1}]);
   R.sort((a,b)=>a[0]-b[0]||(b[1]-b[0])-(a[1]-a[0])||a[2].p-b[2].p);
   let out="",pos=0;for(const [s0,e,k] of R){if(s0<pos)continue;out+=esc(t.slice(pos,s0))+`<span class="x-${k.c}"${k.title?` title="${esc(k.title)}"`:""}>${esc(t.slice(s0,e))}</span>`;pos=e}
   return out+esc(t.slice(pos));
@@ -495,13 +496,13 @@ async function renderCompare(){
   const P=S.full[y]||[];
   const words=new Set();D.usages.filter(u=>u.s==="C"&&u.y===y).forEach(u=>u.w.forEach(w=>words.add(w)));
   const keys=[...D.terms.filter(t=>t.y===y).map(t=>({s:t.k,c:"nt",p:0,title:`新提法 · ${t.t}`})),
-    ...tasksOf(y).map(t=>({s:t.h,c:"tk",p:2,title:`重点任务第${t.r}项 · ${t.cat}`})),
+    ...tasksOf(y).map(t=>({s:t.h,c:"tk",p:2,title:`${meet?.taskLabel||"重点任务"}第${t.r}项 · ${t.cat}`})),
     ...[...words].map(w=>({s:w,c:"iw",p:3}))];
   const off=S.off||(S.off={});
   const M=[["nt","本年新提法","background:var(--ochre-soft);border-bottom:2px solid var(--ochre)"],["tk","重点任务","background:var(--blue);opacity:.8"],["st","政策定调","border-bottom:2px solid var(--h3)"],["iw","信息观念用语","background:var(--blue-soft)"]];
   const title=P[0]||"",body=P.slice(1);
   $("#yearBody").innerHTML=`<div class="marks">${M.map(([k,l,st])=>`<label><input type="checkbox" data-k="${k}" ${off[k]?"":"checked"}><i style="${st}"></i>${l}</label>`).join("")}<a href="#brief" id="cmpBrief" style="align-self:center;margin-left:auto;font-size:13px">看这一年的速览 →</a></div>
-   <article class="doc ${Object.keys(off).filter(k=>off[k]).map(k=>"off-"+k).join(" ")}" id="docBody"><h3>${esc(title)}</h3><p class="dm">${y}年中央经济工作会议${meet?` · ${esc(meet.meet)} · 通稿 ${esc(meet.pub)}`:""} · 新华社</p>
+   <article class="doc ${Object.keys(off).filter(k=>off[k]).map(k=>"off-"+k).join(" ")}" id="docBody"><h3>${esc(title)}</h3><p class="dm">${y}年中央经济工作会议${meet?` · ${esc(meet.meet)}${meet.pub?` · 通稿 ${esc(meet.pub)}`:""}`:""} · ${esc(meet?.source||"新华社")}</p>
    ${body.map(t=>`<p>${markPara(t,keys)}</p>`).join("")}</article>`;
   $("#yearBody").querySelectorAll(".marks input").forEach(c=>c.onchange=()=>{off[c.dataset.k]=!c.checked;$("#docBody").classList.toggle("off-"+c.dataset.k,!c.checked)});
   $("#cmpBrief").onclick=()=>{S.briefY=y;renderBrief()};
@@ -546,7 +547,7 @@ function renderViews(){
 const VIEWS={brief:()=>{if(S.pendingY){S.briefY=S.pendingY;S.pendingY=null;renderBrief()}},terms:null,trends:()=>renderStance(),info:null,views:()=>{if(!S.viewsDone){S.viewsDone=1;renderViews()}},texts:()=>{if(!S.textsDone){S.textsDone=1;renderCompare()}},about:null};
 function scrollBoxesEnd(){document.querySelectorAll(".box.scrollend").forEach(b=>{if(b.scrollWidth>b.clientWidth+4)b.scrollLeft=b.scrollWidth})}
 function route(){
-  let v=(location.hash||"#brief").slice(1);const m=v.match(/^y(\d{4})$/);if(m&&+m[1]>=1994&&+m[1]<=2025){S.pendingY=+m[1];v="brief"}const ok=v in VIEWS?v:"brief";
+  let v=(location.hash||"#brief").slice(1);const m=v.match(/^y(\d{4})$/);if(m&&+m[1]>=1994&&+m[1]<=LAST_C_YEAR){S.pendingY=+m[1];v="brief"}const ok=v in VIEWS?v:"brief";
   document.querySelectorAll("section.view").forEach(s=>s.hidden=s.id!=="v-"+ok);
   document.querySelectorAll("nav.tabs a").forEach(a=>{const on=a.getAttribute("href")==="#"+ok;a.setAttribute("aria-current",on?"page":"false");if(on)a.scrollIntoView({block:"nearest",inline:"nearest"})});
   if(ok!=="brief"||!m)window.scrollTo(0,0);
@@ -558,7 +559,7 @@ function bind(){
   $("#srcG").onclick=()=>{S.calSrc="G";S.calSel=null;pressed($("#srcC"),false);pressed($("#srcG"),true);renderCal()};
   $("#senseAll").onclick=()=>{S.senseB=false;pressed($("#senseAll"),true);pressed($("#senseB"),false);renderCal()};
   $("#senseB").onclick=()=>{S.senseB=true;pressed($("#senseAll"),false);pressed($("#senseB"),true);renderCal()};
-  $("#yearSel").innerHTML=[...CYEARS].reverse().map(y=>`<option value="${y}">${y}年会议</option>`).join("");$("#yearSel").value="2025";
+  $("#yearSel").innerHTML=[...CYEARS].reverse().map(y=>`<option value="${y}">${y}年会议</option>`).join("");$("#yearSel").value=LAST_C_YEAR;
   $("#yearSel").onchange=renderCompare;
   $("#yPrev").onclick=()=>{const s=$("#yearSel");if(s.selectedIndex<s.options.length-1){s.selectedIndex++;renderCompare()}};
   $("#yNext").onclick=()=>{const s=$("#yearSel");if(s.selectedIndex>0){s.selectedIndex--;renderCompare()}};
@@ -573,12 +574,12 @@ function bind(){
   window.addEventListener("hashchange",route);
   window.addEventListener("resize",()=>{if(!$("#v-trends").hidden)renderStance()});
 }
-const DV="20261109f";
+const DV="20261210";
 async function init(){
   try{S.D=await (await fetch("data/site.json?v="+DV)).json()}catch(e){$("#brief").innerHTML=`<div class="empty">数据没有载入成功，请刷新页面。</div>`;return}
   const D=S.D;
   [...D.usages].sort((a,b)=>a.y-b.y).forEach(u=>u.w.forEach(w=>{const k=u.s+"|"+w;if(!(k in FIRST))FIRST[k]=u.y}));
-  $("#facts").innerHTML=`<span>收录会议通稿<b>32</b>份</span><span>新提法<b>${D.terms.length}</b>个</span><span>重点任务<b>${CYEARS.reduce((a,y)=>a+tasksOf(y).length,0)}</b>项</span><span>信息观念语句<b>${D.usages.filter(u=>u.s==="C").length}</b>条</span>`;
+  $("#facts").innerHTML=`<span>收录会议通稿<b>${CYEARS.length}</b>份</span><span>新提法<b>${D.terms.length}</b>个</span><span>重点任务<b>${CYEARS.reduce((a,y)=>a+tasksOf(y).length,0)}</b>项</span><span>信息观念语句<b>${D.usages.filter(u=>u.s==="C").length}</b>条</span>`;
   bind();renderBrief();renderTerms();renderRibbon();renderRank();renderCal();renderHist();route();
 }
 init();

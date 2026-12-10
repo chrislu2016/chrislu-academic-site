@@ -123,7 +123,7 @@ STANCE_OVERRIDE = {  # 通稿未给出明确定性或自动抽取有误的年份
     '1999': (None, '未定性', None, '要进一步发挥货币政策的作用')}
 
 def stance(sents, y):
-    A = r'(更加积极|积极|稳健|适度从紧|适度宽松|从紧|适当|灵活适度)'
+    A = r'(更加积极有效|更加积极|积极|稳健|适度从紧|适度宽松|从紧|适当|灵活适度)'
     F = M = Fs = Ms = None
     for s in sents:
         if not re.search(r'实施|实行|继续|坚持|要|保持', s): continue
@@ -194,19 +194,46 @@ def load_opinions():
     return out
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--src', required=True); a = ap.parse_args()
-    corpus = load_corpus(a.src)
+    ap = argparse.ArgumentParser()
+    inputs = ap.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--src')
+    inputs.add_argument('--meeting-docx', metavar='PATH')
+    a = ap.parse_args()
+    if a.src:
+        corpus = load_corpus(a.src)
+        fulltext = load_fulltext(a.src)
+        U, A, meet, themes = load_usages(a.src)
+    else:
+        # Reuse the published historical corpus when only the annual source changes.
+        def published(name):
+            with open(os.path.join(OUT, name + '.json'), encoding='utf-8') as f:
+                return json.load(f)
+        corpus, fulltext, baseline = map(published, ('corpus', 'fulltext', 'site'))
+        U, A, meet, themes = (baseline[k] for k in ('usages', 'ann', 'meet', 'themes'))
+        year = re.search(r'^(\d{4})', os.path.basename(a.meeting_docx))
+        if not year:
+            ap.error('--meeting-docx must start with its four-digit meeting year')
+        y = year.group(1)
+        fulltext[y] = read_docx(a.meeting_docx)
+        corpus['C'][y] = to_sentences(fulltext[y])
+        fulltext = dict(sorted(fulltext.items()))
+        corpus['C'] = dict(sorted(corpus['C'].items()))
     print('通稿', len(corpus['C']), '份；政府工作报告', len(corpus['G']), '份')
-    U, A, meet, themes = load_usages(a.src)
+    with open(os.path.join(HERE, 'meetings.json'), encoding='utf-8') as f:
+        editorial = json.load(f)
     curated = json.load(open(os.path.join(HERE, 'tasks_curated.json'), encoding='utf-8'))
     tasks, st, diag, rules, quotes = {}, {}, {}, {}, {}
     for y, ss in corpus['C'].items():
         t = ''.join(ss)
         heads = curated.get(y) or auto_tasks(t)
         if y not in curated: print(f'  [任务] {y} 为自动切分，请核对后写入 tasks_curated.json：', heads)
-        tasks[y] = [{'r': i + 1, 'h': h, 'cat': classify(h)} for i, h in enumerate(heads)]
-        st[y] = stance(ss, y); diag[y] = diagnosis(ss); rules[y] = lessons(t)
-        prev = ''.join(''.join(corpus['C'][k]) for k in corpus['C'] if k < y)
+        entry = editorial.get(y, {})
+        categories = entry.get('categories', {})
+        tasks[y] = [{'r': i + 1, 'h': h, 'cat': categories.get(h) or classify(h)} for i, h in enumerate(heads)]
+        st[y] = stance(ss, y); diag[y] = entry.get('diagnosis') or diagnosis(ss); rules[y] = lessons(t)
+        if entry:
+            meet[y] = {k: entry[k] for k in ('meet', 'pub', 'source', 'taskLabel', 'usagePending')}
+            themes[y] = entry['theme']
         qs = []
         for q in re.findall(r'“([^”]{2,16})”', t):
             if re.search(r'[，。；]', q) or any(x['q'] == q for x in qs): continue
@@ -220,7 +247,7 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     json.dump(corpus, open(os.path.join(OUT, 'corpus.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     json.dump(site, open(os.path.join(OUT, 'site.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    json.dump(load_fulltext(a.src), open(os.path.join(OUT, 'fulltext.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump(fulltext, open(os.path.join(OUT, 'fulltext.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print('概念句', len(U), '；注释', len(A), '（挂靠', sum(1 for x in A if x['match'] is not None), '）；任务',
           sum(len(v) for v in tasks.values()), '；新提法', len(site['terms']))
     print('任务领域分布', Counter(t['cat'] for v in tasks.values() for t in v).most_common())
