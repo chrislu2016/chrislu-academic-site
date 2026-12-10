@@ -270,7 +270,7 @@ footer a{text-decoration:none}footer .mail{user-select:all}
 
 <section class="view" id="v-views" hidden>
   <h2>舆情与评价</h2>
-  <p class="sub">汇集会议闭幕后国内外机构、学者与媒体的公开解读，按议题整理为观点地图：各方的共识、分歧，以及国内与海外关注点的差异。每条观点均为本站对原文的概括并附出处链接；数字预测为各机构发布时的判断，不代表实际结果。</p>
+  <p class="sub">汇集国内外机构、学者与媒体的会前期待和会后解读，按议题呈现各方的判断与分歧。观点附原文链接，数字预测保留发布时的口径。</p>
   <div class="yearstrip" id="opYears" role="group" aria-label="会议年份"></div>
   <div class="controls"><div class="seg" role="group" aria-label="来源" id="opFilter"></div></div>
   <div id="opBody"></div>
@@ -386,7 +386,7 @@ function renderBrief(){
      ${QO.length?`<p style="margin:14px 0 6px;font-size:13px">沿用的引号提法（括号内为上次出现年份）：</p><div class="pills">${QO.map(q=>`<span>${esc(q.q)}<small>${q.prev}</small></span>`).join("")}</div>`:""}
      <h3 style="margin:18px 0 8px">经验总结${rl.anchor?`：${esc(rl.anchor)}`:""}</h3>
      ${rl.items.length?`<ol class="rules">${rl.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ol>${rp?.items.length?`<p class="sub" style="margin-top:8px">${y-1}年为：${rp.items.map(esc).join("；")}</p>`:""}`:`<p class="sub" style="margin:0">本年通稿未单列“规律性认识”一类的经验总结。</p>`}</div>
-   ${D.opinions?.[y]?`<div class="card s12"><h3>会后舆情与评价</h3><div class="opsum" style="margin:0">${D.opinions[y].summary.map(x=>`<div><b style="font-size:12.5px;color:var(--muted);font-weight:500">${x.k}</b><p style="margin:2px 0 0;font-size:13.5px">${esc(x.t)}</p></div>`).join("")}</div><p style="margin:10px 0 0;font-size:13px"><a href="#views" data-opy="${y}">按议题查看${D.opinions[y].sources.length}篇国内外解读 →</a></p></div>`:""}
+   ${D.opinions?.[y]?`<div class="card s12"><h3>${esc(D.opinions[y].stage||"会后舆情与评价")}</h3><div class="opsum" style="margin:0">${D.opinions[y].summary.map(x=>`<div><b style="font-size:12.5px;color:var(--muted);font-weight:500">${x.k}</b><p style="margin:2px 0 0;font-size:13.5px">${esc(x.t)}</p></div>`).join("")}</div><p style="margin:10px 0 0;font-size:13px"><a href="#views" data-opy="${y}">按议题查看${D.opinions[y].sources.length}篇国内外解读 →</a></p></div>`:""}
    <div class="card s12"><h3>本年信息观念表述</h3>${meet?.usagePending?`<p class="sub">本年信息观念语句待编码。</p>`:`<div class="pills" style="margin-bottom:8px">${NODES.map(n=>`<span>${n}<small>${D.usages.filter(u=>u.s==="C"&&u.y===y&&u.n===n).length}句</small></span>`).join("")}</div>`}
      ${keyM.map(m=>`<p style="margin:6px 0 2px;font-family:var(--display)">“${esc(m.q)}”</p><p class="sub" style="margin:0 0 6px">${esc(m.g)}</p>`).join("")}
      <p style="margin:6px 0 0;font-size:13px"><a href="#texts" data-goyear="${y}">阅读本年通稿全文 →</a></p></div>
@@ -535,7 +535,7 @@ function renderViews(){
   const keep=x=>!S.opF||S.opF==="全部"||(S.opF==="海外")===isFor(x);
   const col=(t,f,lab)=>{const L=t.positions.filter(p=>isFor(src[p.src])===f&&keep(src[p.src]));return L.length?`<div><h4>${lab}</h4>${L.map(p=>`<div class="opv">${opWho(o,src[p.src])}${esc(p.view)}</div>`).join("")}</div>`:""};
   const nD=o.sources.filter(x=>!isFor(x)).length,nF=o.sources.length-nD;
-  $("#opBody").innerHTML=`<div class="bigyear"><span class="y">${o.year}</span><span class="t">中央经济工作会议会后解读 · 收录${o.sources.length}篇（国内${nD}、海外${nF}） · 整理于${o.updated}</span></div>
+  $("#opBody").innerHTML=`<div class="bigyear"><span class="y">${o.year}</span><span class="t">中央经济工作会议${esc(o.stage||"会后解读")} · 收录${o.sources.length}篇（国内${nD}、海外${nF}） · 整理于${o.updated}</span></div>
    <div class="opsum">${o.summary.map(x=>`<div class="card"><b>${x.k}</b><p>${esc(x.t)}</p></div>`).join("")}</div>
    ${o.topics.map(t=>`<div class="card optopic"><h3>${esc(t.title)}</h3><p class="tk">${esc(t.takeaway)}</p><div class="opcols">${col(t,false,"国内解读")}${col(t,true,"海外解读")}</div>${t.divergence?`<div class="opdiv">分歧：${esc(t.divergence)}</div>`:""}</div>`).join("")}
    ${o.blindspot?`<p class="note">相对本站关注点：${esc(o.blindspot)}</p>`:""}
@@ -574,7 +574,7 @@ function bind(){
   window.addEventListener("hashchange",route);
   window.addEventListener("resize",()=>{if(!$("#v-trends").hidden)renderStance()});
 }
-const DV="20261210b";
+const DV="20261210c";
 async function init(){
   try{S.D=await (await fetch("data/site.json?v="+DV)).json()}catch(e){$("#brief").innerHTML=`<div class="empty">数据没有载入成功，请刷新页面。</div>`;return}
   const D=S.D;

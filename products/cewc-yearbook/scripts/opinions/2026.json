@@ -1,0 +1,59 @@
+{
+  "year": 2026,
+  "updated": "2026-12-10",
+  "stage": "会前期待",
+  "note": "本期收录12月4日至10日通稿公布前发布的会议前瞻、12月7日中央政治局会议解读及相关经济展望。财政赤字率、降息和房贷贴息均为当时的机构判断，会议通稿未给出相应数字或具体安排。",
+  "summary": [
+    {"k": "共同关注", "t": "扩大内需与就业优先并列受到关注。国内机构尤其关心稳就业能否带动居民增收，以及促消费政策会否更多覆盖服务消费和民生。"},
+    {"k": "主要分歧", "t": "财政赤字率有约4.0%和约4.2%的不同判断。邢自强预计政策利率总体稳定，袁海霞认为仍有降准降息空间。"},
+    {"k": "国内外侧重", "t": "国内样本较多讨论财政资金投向和楼市工具。境外样本则关注追加刺激的可能性、出口能否继续支撑增长，以及外部科技限制如何影响政策部署。"}
+  ],
+  "topics": [
+    {
+      "id": "demand",
+      "title": "扩内需与稳就业",
+      "takeaway": "会前关注集中在居民收入能否改善，以及促消费能否从商品补贴延伸至服务和民生。",
+      "positions": [
+        {"src": "caijing", "view": "李迅雷期待城乡居民增收计划拿出实施方案，促消费更多投向服务和人力资本。袁海霞预计，就业将进一步纳入宏观调控和扩内需部署，重点涉及青年就业、灵活就业保障和技能培训。"},
+        {"src": "guoxin", "view": "国新证券预计，超长期特别国债和专项债的投向有望向养老、托育等领域扩展，财政支出会更多关注居民端。"}
+      ]
+    },
+    {
+      "id": "macro",
+      "title": "财政力度、资金投向与降息空间",
+      "takeaway": "会前分析既关注支持力度，也关注预算资金能否更快形成投资和消费。",
+      "positions": [
+        {"src": "nbd", "view": "王青预计2027年目标赤字率约为4.0%。张奥平预计特别国债的重点投向包括“两重”和“六张网”，设备更新政策有望扩围。"},
+        {"src": "caijing", "view": "袁海霞预计中性情景下赤字率约为4.2%，降准降息仍有空间。邢自强预计政策利率保持稳定，结构性工具继续提供定向支持。"},
+        {"src": "ocbc", "view": "华侨银行把12月7日政治局会议解读为延续既有政策支持，认为短期推出大规模追加刺激的紧迫性有限。"}
+      ],
+      "divergence": "赤字率的估计相差约0.2个百分点。货币政策方面，分歧在于是否还会下调政策利率。"
+    },
+    {
+      "id": "property",
+      "title": "房地产新模式与住房需求支持",
+      "takeaway": "国内前瞻关注新模式的基础制度如何推进，也关心楼市需求端是否会得到进一步支持。",
+      "positions": [
+        {"src": "nbd", "view": "张奥平关注项目公司制、主办银行制和现房销售制。王青判断，降低房贷成本和财政贴息可能成为稳定楼市预期的工具。"}
+      ]
+    },
+    {
+      "id": "external",
+      "title": "内需能否接棒出口",
+      "takeaway": "会前判断的一个分歧是，出口在高基数下能否继续承担主要增长动力。",
+      "positions": [
+        {"src": "caijing", "view": "李迅雷认为，出口高增长未充分转化为就业和居民收入改善，且高基数增加了来年的不确定性，内需需要接棒。"},
+        {"src": "ap", "view": "美联社在同期贸易报道中援引法国巴黎银行中国首席经济学家的判断，预计出口仍将是2027年中国经济最强的增长动力。"},
+        {"src": "bloomberg", "view": "彭博的会前报道把美国科技出口限制列为观察2027年政策部署的背景。"}
+      ]
+    }
+  ],
+  "sources": [
+    {"id": "caijing", "org": "《财经》", "who": "李迅雷、邢自强、袁海霞", "type": "国内媒体", "title": "对话李迅雷、邢自强、袁海霞：把脉2027经济调控", "outlet": "《财经》（新浪转载）", "date": "2026-12-10", "url": "https://finance.sina.com.cn/tech/roll/2026-12-10/doc-inkcqzns9723959.shtml"},
+    {"id": "nbd", "org": "每日经济新闻", "who": "王青、张奥平等", "type": "国内媒体", "title": "12月中央政治局会议八处重要表述，如何指引明年经济？", "outlet": "每经网", "date": "2026-12-07", "url": "https://www.nbd.com.cn/articles/2026-12-07/4672102.html"},
+    {"id": "guoxin", "org": "国新证券", "type": "国内机构", "title": "政治局会议将扩内需与就业优先摆在突出位置，国新证券拆解2027年五大方面着力点", "outlet": "每经网", "date": "2026-12-09", "url": "https://www.nbd.com.cn/articles/2026-12-09/4673521.html"},
+    {"id": "ocbc", "org": "新加坡华侨银行", "type": "海外机构", "title": "China: Policy put", "outlet": "OCBC Weekly Macro View", "date": "2026-12-07", "url": "https://www.ocbc.com/iwov-resources/sg/ocbc/gbc/pdf/weekly%20macro%20view/wmv%207%20dec%202026.pdf#page=13"},
+    {"id": "ap", "org": "美联社", "who": "Chan Ho-him", "type": "海外媒体", "title": "China's trade surplus is on track for a record year as November exports soar", "outlet": "AP News", "date": "2026-12-08", "url": "https://apnews.com/article/a857088a5a5533e859197b230ee71812"},
+    {"id": "bloomberg", "org": "彭博", "type": "海外媒体", "title": "China Set to Map Out 2027 Economic Plans Under US Tech Curbs", "outlet": "Bloomberg Law", "date": "2026-12-04", "url": "https://news.bloomberglaw.com/tech-and-telecom-law/china-set-to-map-out-2027-economic-plans-under-us-tech-curbs-1"}
+  ]
+}
