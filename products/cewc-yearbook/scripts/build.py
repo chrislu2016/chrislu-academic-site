@@ -186,10 +186,12 @@ def load_opinions():
         for f in sorted(os.listdir(d)):
             if f.endswith('.json'):
                 o = json.load(open(os.path.join(d, f), encoding='utf-8'))
-                ids = {x['id'] for x in o['sources']}
-                for t in o['topics']:
-                    for q in t['positions']:
-                        assert q['src'] in ids, (f, q['src'])
+                editions = [o, o['followUp']] if 'followUp' in o else [o]
+                for edition in editions:
+                    ids = {x['id'] for x in edition['sources']}
+                    for topic in edition['topics']:
+                        for position in topic['positions']:
+                            assert position['src'] in ids, (f, position['src'])
                 out[str(o['year'])] = o
     return out
 
