@@ -533,9 +533,17 @@ function renderViews(){
   const selected=S.D.opinions[S.opY];
   const stage=$("#opStage");
   stage.hidden=!selected.followUp;
-  stage.innerHTML=selected.followUp?Object.entries({post:selected.followUp.stage,pre:selected.stage}).map(([key,label])=>
+  stage.innerHTML=selected.followUp?Object.entries({post:selected.followUp.stage,pre:selected.stage,...(selected.official?{official:"权威解读与政策落实"}:{})}).map(([key,label])=>
     `<button aria-pressed="${key===(S.opStage||"post")}" data-stage="${key}">${esc(label)}</button>`).join(""):"";
   stage.querySelectorAll("button").forEach(b=>b.onclick=()=>{S.opStage=b.dataset.stage;renderViews()});
+  const official=S.opStage==="official"&&selected.official;
+  $("#opFilter").hidden=!!official;
+  if(official){
+    $("#opBody").innerHTML=`<div class="bigyear"><span class="y">${selected.year}</span><span class="t">权威解读与政策落实 · ${official.length}份材料 · 单列于舆情样本之外</span></div>
+    ${official.map(x=>`<div class="card optopic"><h3>${esc(x.org)} · ${esc(x.date)}</h3><p class="tk"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> · ${esc(x.outlet)}</p>
+    ${x.items.map(([k,v])=>`<div class="opv"><b>${esc(k)}</b>　${esc(v)}</div>`).join("")}</div>`).join("")}`;
+    return;
+  }
   const o=S.opStage==="pre"?selected:selected.followUp||selected,src=Object.fromEntries(o.sources.map(x=>[x.id,x])),F=["全部","内地","境外"];
   $("#opFilter").innerHTML=F.map(f=>`<button aria-pressed="${f===(S.opF||"全部")}">${f}</button>`).join("");
   $("#opFilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.opF=b.textContent;renderViews()});
@@ -544,7 +552,7 @@ function renderViews(){
   const nD=o.sources.filter(x=>!isFor(x)).length,nF=o.sources.length-nD;
   $("#opBody").innerHTML=`<div class="bigyear"><span class="y">${o.year}</span><span class="t">中央经济工作会议${esc(o.stage||"会后解读")} · 收录${o.sources.length}篇（内地${nD}、境外${nF}） · 整理于${o.updated}</span></div>
    <div class="opsum">${o.summary.map(x=>`<div class="card"><b>${x.k}</b><p>${esc(x.t)}</p></div>`).join("")}</div>
-   ${o.topics.map(t=>`<div class="card optopic"><h3>${esc(t.title)}</h3><p class="tk">${esc(t.takeaway)}</p><div class="opcols">${col(t,false,"内地解读")}${col(t,true,"境外解读")}</div>${t.divergence?`<div class="opdiv">分歧：${esc(t.divergence)}</div>`:""}</div>`).join("")}
+   ${o.topics.filter(t=>t.positions.some(p=>keep(src[p.src]))).map(t=>`<div class="card optopic"><h3>${esc(t.title)}</h3><p class="tk">${esc(t.takeaway)}</p><div class="opcols">${col(t,false,"内地解读")}${col(t,true,"境外解读")}</div>${t.divergence?`<div class="opdiv">分歧：${esc(t.divergence)}</div>`:""}</div>`).join("")}
    ${o.blindspot?`<p class="note">相对本站关注点：${esc(o.blindspot)}</p>`:""}
    <h3 class="sec">收录范围与局限</h3><p class="sub" style="max-width:52em">${esc(o.note)} 样本为公开可检索报道与机构解读，社交媒体评论未纳入。</p>
    <h3 class="sec">来源</h3><ol class="opsrc">${o.sources.map(x=>`<li>${esc(x.org)}${x.who?`（${esc(x.who)}）`:""}：${x.url?`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`:esc(x.title)}，${esc(x.outlet)}，${x.date}。<span class="chip">${x.type}</span></li>`).join("")}</ol>`;
@@ -581,7 +589,7 @@ function bind(){
   window.addEventListener("hashchange",route);
   window.addEventListener("resize",()=>{if(!$("#v-trends").hidden)renderStance()});
 }
-const DV="20261211";
+const DV="20261214";
 async function init(){
   try{S.D=await (await fetch("data/site.json?v="+DV)).json()}catch(e){$("#brief").innerHTML=`<div class="empty">数据没有载入成功，请刷新页面。</div>`;return}
   const D=S.D;
